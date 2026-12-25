@@ -1,18 +1,1052 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<body>
-    start
+        <meta name="theme-color" content="#F8F5EF" />
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <meta
+            name="description"
+            content="Learn CSS two-column layouts with an interactive content and sidebar playground."
+        />
 
+        <title>029 — Two-Column Layout | Elastic Studio</title>
+
+        <!-- GOOGLE FONTS -->
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- ICONS -->
+
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        />
+
+        <!-- STYLES -->
+
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <!-- DECORATIVE BACKGROUND -->
+
+        <div class="background-decoration" aria-hidden="true">
+            <div class="blob blob-one"></div>
+            <div class="blob blob-two"></div>
+            <div class="blob blob-three"></div>
+        </div>
+
+        <!-- APPLICATION -->
+
+        <div class="app-shell">
+            <!-- =================================
+                SIDEBAR
+            ================================== -->
+
+            <aside class="sidebar" id="sidebar">
+                <!-- BRAND -->
+
+                <div class="sidebar-brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+
+                    <div class="brand-info">
+                        <span class="brand-name">ELASTIC</span>
+                        <span class="brand-version">CREATIVE LAB / 029</span>
+                    </div>
+
+                    <button
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        type="button"
+                        aria-label="Close navigation"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- STATUS -->
+
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+
+                    <span>CREATIVE MODE</span>
+
+                    <span class="status-number">029</span>
+                </div>
+
+                <!-- NAVIGATION -->
+
+                <nav class="sidebar-navigation" aria-label="Main navigation">
+                    <span class="nav-label">WORKSPACE</span>
+
+                    <a href="#overview" class="nav-link active">
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Overview</span>
+
+                        <span class="nav-number">01</span>
+                    </a>
+
+                    <a href="#playground" class="nav-link">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        <span>Layout Studio</span>
+
+                        <span class="nav-number">02</span>
+                    </a>
+
+                    <a href="#concepts" class="nav-link">
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <span>Concepts</span>
+
+                        <span class="nav-number">03</span>
+                    </a>
+
+                    <a href="#examples" class="nav-link">
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <span>Examples</span>
+
+                        <span class="nav-number">04</span>
+                    </a>
+
+                    <div class="nav-divider"></div>
+
+                    <span class="nav-label">YOUR JOURNEY</span>
+
+                    <!-- PROGRESS -->
+
+                    <div class="sidebar-progress">
+                        <div class="progress-heading">
+                            <span>LESSON PROGRESS</span>
+
+                            <strong id="sidebarProgressValue">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                id="sidebarProgressFill"
+                            ></div>
+                        </div>
+
+                        <span class="progress-caption">
+                            EVERY PIXEL COUNTS!
+                        </span>
+                    </div>
+                </nav>
+
+                <!-- SIDEBAR FOOTER -->
+
+                <div class="sidebar-footer">
+                    <div class="footer-decoration">
+                        <div class="footer-decoration-icon">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+
+                        <div>
+                            <strong>KEEP CREATING</strong>
+                            <span>One lesson at a time.</span>
+                        </div>
+                    </div>
+
+                    <span class="sidebar-footer-text">
+                        MADE FOR CURIOUS MINDS
+                    </span>
+                </div>
+            </aside>
+
+            <!-- SIDEBAR BACKDROP -->
+
+            <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+            <!-- =================================
+                MAIN CONTENT
+            ================================== -->
+
+            <main class="main-content">
+                <!-- TOPBAR -->
+
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button
+                            class="menu-toggle"
+                            id="menuToggle"
+                            type="button"
+                            aria-label="Open navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false"
+                        >
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div class="breadcrumb">
+                            <span>LEARNING</span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                            <span>CSS</span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                            <strong>TWO-COLUMN LAYOUT</strong>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="lesson-indicator">
+                            <span class="indicator-dot"></span>
+
+                            <span>LESSON 029</span>
+                        </div>
+
+                        <button
+                            class="theme-button"
+                            id="themeToggle"
+                            type="button"
+                            aria-label="Toggle display theme"
+                        >
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- PAGE CONTAINER -->
+
+                <div class="page-container">
+                    <!-- =================================
+                        HERO / OVERVIEW
+                    ================================== -->
+
+                    <section class="hero-section" id="overview">
+                        <div class="hero-content">
+                            <div class="hero-eyebrow">
+                                <span class="eyebrow-dot"></span>
+
+                                CSS LAYOUT SERIES
+
+                                <span class="hero-tag">029 / 1000</span>
+                            </div>
+
+                            <h1>
+                                TWO COLUMNS.
+                                <span>INFINITE</span>
+                                POSSIBILITIES.
+                            </h1>
+
+                            <p class="hero-description">
+                                Give your content room to breathe. Learn how to
+                                build flexible layouts with a main content area
+                                and a perfectly balanced sidebar.
+                            </p>
+
+                            <div class="hero-actions">
+                                <a href="#playground" class="primary-button">
+                                    <span>EXPLORE THE STUDIO</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                                <a href="#concepts" class="secondary-button">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    LEARN THE BASICS
+                                </a>
+                            </div>
+
+                            <div class="hero-meta">
+                                <span>
+                                    <i class="fa-regular fa-clock"></i>
+                                    15 MIN LEARNING
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-code"></i>
+                                    CSS GRID
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-signal"></i>
+                                    BEGINNER
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- HERO VISUAL -->
+
+                        <div class="hero-visual">
+                            <div class="visual-decoration decoration-one"></div>
+                            <div class="visual-decoration decoration-two"></div>
+
+                            <div class="floating-label label-top">
+                                <i class="fa-solid fa-arrows-left-right"></i>
+                                FLEXIBLE WIDTH
+                            </div>
+
+                            <div class="hero-layout-card">
+                                <div class="hero-card-header">
+                                    <div class="window-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <span>LAYOUT_PREVIEW.CSS</span>
+                                </div>
+
+                                <div class="hero-card-layout">
+                                    <div class="hero-main-column">
+                                        <span class="column-label">
+                                            MAIN CONTENT
+                                        </span>
+
+                                        <div
+                                            class="skeleton skeleton-title"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton skeleton-line"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton skeleton-line short"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton skeleton-image"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton skeleton-line"
+                                        ></div>
+                                    </div>
+
+                                    <div class="hero-side-column">
+                                        <span class="column-label">
+                                            SIDEBAR
+                                        </span>
+
+                                        <div
+                                            class="skeleton sidebar-skeleton"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton sidebar-skeleton"
+                                        ></div>
+
+                                        <div
+                                            class="skeleton sidebar-skeleton"
+                                        ></div>
+                                    </div>
+                                </div>
+
+                                <div class="hero-card-footer">
+                                    <span>display: grid;</span>
+
+                                    <span>01 / 02</span>
+                                </div>
+                            </div>
+
+                            <div class="floating-label label-bottom">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                                RESPONSIVE MAGIC
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =================================
+                        MISSION / LEARNING OBJECTIVES
+                    ================================== -->
+
+                    <section class="mission-section">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">
+                                    YOUR NEXT CHALLENGE
+                                </span>
+
+                                <h2>THE BIG PICTURE.</h2>
+                            </div>
+
+                            <span class="section-index">01 / 04</span>
+                        </div>
+
+                        <div class="mission-grid">
+                            <article class="mission-card">
+                                <div class="mission-icon coral">
+                                    <i class="fa-solid fa-columns"></i>
+                                </div>
+
+                                <div>
+                                    <span>01 / STRUCTURE</span>
+                                    <h3>Two Columns</h3>
+                                    <p>
+                                        Separate your main content from
+                                        supporting information.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="mission-card">
+                                <div class="mission-icon purple">
+                                    <i class="fa-solid fa-ruler-combined"></i>
+                                </div>
+
+                                <div>
+                                    <span>02 / PROPORTIONS</span>
+                                    <h3>Flexible Width</h3>
+                                    <p>
+                                        Control column sizes using fractional
+                                        units and pixels.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="mission-card">
+                                <div class="mission-icon blue">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                </div>
+
+                                <div>
+                                    <span>03 / RESPONSIVE</span>
+                                    <h3>Mobile Ready</h3>
+                                    <p>
+                                        Transform two columns into one on
+                                        smaller screens.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- =================================
+                        INTERACTIVE PLAYGROUND
+                    ================================== -->
+
+                    <section class="playground-section" id="playground">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">
+                                    INTERACTIVE ENVIRONMENT
+                                </span>
+
+                                <h2>LAYOUT STUDIO<span>.</span></h2>
+
+                                <p>
+                                    Play with proportions, spacing and column
+                                    behavior.
+                                </p>
+                            </div>
+
+                            <span class="section-index">02 / 04</span>
+                        </div>
+
+                        <div class="studio-window">
+                            <!-- TOOLBAR -->
+
+                            <div class="studio-toolbar">
+                                <div class="studio-title">
+                                    <div class="studio-title-icon">
+                                        <i class="fa-solid fa-shapes"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>ELASTIC EDITOR</strong>
+                                        <span>LIVE LAYOUT EXPERIMENT</span>
+                                    </div>
+                                </div>
+
+                                <div class="studio-live-status">
+                                    <span class="status-dot"></span>
+
+                                    LIVE PREVIEW
+                                </div>
+                            </div>
+
+                            <!-- STUDIO BODY -->
+
+                            <div class="studio-layout">
+                                <!-- CONTROLS -->
+
+                                <aside class="studio-controls">
+                                    <div class="controls-heading">
+                                        <span>YOUR SETTINGS</span>
+
+                                        <span class="control-decoration">
+                                            <i class="fa-solid fa-sliders"></i>
+                                        </span>
+                                    </div>
+
+                                    <!-- COLUMN RATIO -->
+
+                                    <div class="control-group">
+                                        <div class="control-label">
+                                            <label for="ratioControl">
+                                                MAIN COLUMN
+                                            </label>
+
+                                            <strong id="ratioValue">
+                                                2fr
+                                            </strong>
+                                        </div>
+
+                                        <input
+                                            type="range"
+                                            id="ratioControl"
+                                            min="1"
+                                            max="4"
+                                            value="2"
+                                            step="1"
+                                        />
+
+                                        <div class="range-labels">
+                                            <span>COMPACT</span>
+                                            <span>WIDE</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- SIDEBAR WIDTH -->
+
+                                    <div class="control-group">
+                                        <div class="control-label">
+                                            <label for="sidebarWidthControl">
+                                                SIDEBAR WIDTH
+                                            </label>
+
+                                            <strong id="sidebarWidthValue">
+                                                280px
+                                            </strong>
+                                        </div>
+
+                                        <input
+                                            type="range"
+                                            id="sidebarWidthControl"
+                                            min="180"
+                                            max="360"
+                                            value="280"
+                                            step="20"
+                                        />
+
+                                        <div class="range-labels">
+                                            <span>180 PX</span>
+                                            <span>360 PX</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- COLUMN GAP -->
+
+                                    <div class="control-group">
+                                        <div class="control-label">
+                                            <label for="gapControl">
+                                                COLUMN GAP
+                                            </label>
+
+                                            <strong id="gapValue">
+                                                24px
+                                            </strong>
+                                        </div>
+
+                                        <input
+                                            type="range"
+                                            id="gapControl"
+                                            min="0"
+                                            max="60"
+                                            value="24"
+                                            step="4"
+                                        />
+
+                                        <div class="range-labels">
+                                            <span>0 PX</span>
+                                            <span>60 PX</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- LAYOUT MODE -->
+
+                                    <div class="control-group">
+                                        <label for="layoutMode">
+                                            LAYOUT MODE
+                                        </label>
+
+                                        <select id="layoutMode">
+                                            <option value="grid">
+                                                CSS GRID
+                                            </option>
+
+                                            <option value="flex">
+                                                FLEXBOX
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <!-- SIDEBAR POSITION -->
+
+                                    <div class="control-group">
+                                        <label>SIDEBAR POSITION</label>
+
+                                        <div class="position-buttons">
+                                            <button
+                                                type="button"
+                                                class="position-button active"
+                                                data-position="right"
+                                            >
+                                                <i
+                                                    class="fa-solid fa-arrow-right"
+                                                ></i>
+                                                RIGHT
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="position-button"
+                                                data-position="left"
+                                            >
+                                                <i
+                                                    class="fa-solid fa-arrow-left"
+                                                ></i>
+                                                LEFT
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- RESET -->
+
+                                    <button
+                                        class="reset-button"
+                                        id="resetLayout"
+                                        type="button"
+                                    >
+                                        <i class="fa-solid fa-rotate-left"></i>
+
+                                        RESET SETTINGS
+                                    </button>
+                                </aside>
+
+                                <!-- LIVE PREVIEW -->
+
+                                <div class="studio-preview">
+                                    <div class="preview-header">
+                                        <div>
+                                            <span>YOUR CANVAS</span>
+                                            <strong>LIVE OUTPUT</strong>
+                                        </div>
+
+                                        <span class="preview-size">
+                                            DESKTOP / 100%
+                                        </span>
+                                    </div>
+
+                                    <!-- TWO COLUMN CANVAS -->
+
+                                    <div
+                                        class="layout-canvas"
+                                        id="layoutCanvas"
+                                    >
+                                        <!-- MAIN CONTENT -->
+
+                                        <div
+                                            class="canvas-main"
+                                            id="canvasMain"
+                                        >
+                                            <div class="canvas-column-header">
+                                                <span
+                                                    class="column-badge coral-badge"
+                                                >
+                                                    01
+                                                </span>
+
+                                                <span>MAIN CONTENT</span>
+                                            </div>
+
+                                            <h3>Your content lives here.</h3>
+
+                                            <p>
+                                                This is your primary content
+                                                area. It receives the largest
+                                                portion of the available space.
+                                            </p>
+
+                                            <div class="content-placeholder">
+                                                <div class="placeholder-image">
+                                                    <i
+                                                        class="fa-solid fa-image"
+                                                    ></i>
+                                                </div>
+
+                                                <div class="placeholder-lines">
+                                                    <span></span>
+                                                    <span></span>
+                                                    <span class="short"></span>
+                                                </div>
+                                            </div>
+
+                                            <div class="content-footer">
+                                                <span>ARTICLE / 01</span>
+
+                                                <span>
+                                                    <i
+                                                        class="fa-solid fa-circle-check"
+                                                    ></i>
+                                                    MAIN AREA
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- SIDEBAR CONTENT -->
+
+                                        <div
+                                            class="canvas-sidebar"
+                                            id="canvasSidebar"
+                                        >
+                                            <div class="canvas-column-header">
+                                                <span
+                                                    class="column-badge purple-badge"
+                                                >
+                                                    02
+                                                </span>
+
+                                                <span>SIDEBAR</span>
+                                            </div>
+
+                                            <h4>Quick links</h4>
+
+                                            <div
+                                                class="sidebar-placeholder-item"
+                                            >
+                                                <i
+                                                    class="fa-solid fa-house"
+                                                ></i>
+                                                <span>Dashboard</span>
+                                            </div>
+
+                                            <div
+                                                class="sidebar-placeholder-item"
+                                            >
+                                                <i class="fa-solid fa-user"></i>
+                                                <span>Profile</span>
+                                            </div>
+
+                                            <div
+                                                class="sidebar-placeholder-item"
+                                            >
+                                                <i class="fa-solid fa-gear"></i>
+                                                <span>Settings</span>
+                                            </div>
+
+                                            <div class="sidebar-widget">
+                                                <span>YOUR PROGRESS</span>
+
+                                                <strong>75%</strong>
+
+                                                <div class="widget-progress">
+                                                    <span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- CODE OUTPUT -->
+
+                                    <div class="code-output">
+                                        <div class="code-output-header">
+                                            <span>
+                                                <i class="fa-solid fa-code"></i>
+                                                GENERATED CSS
+                                            </span>
+
+                                            <button id="copyCSS" type="button">
+                                                <i
+                                                    class="fa-regular fa-copy"
+                                                ></i>
+                                                COPY
+                                            </button>
+                                        </div>
+
+                                        <pre><code id="generatedCSS">.layout {
+    display: grid;
+    grid-template-columns: 2fr 280px;
+    gap: 24px;
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =================================
+                        CSS CONCEPTS
+                    ================================== -->
+
+                    <section class="concepts-section" id="concepts">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">
+                                    UNDERSTAND THE MAGIC
+                                </span>
+
+                                <h2>THE BUILDING BLOCKS.</h2>
+
+                                <p>
+                                    Understand the CSS properties behind the
+                                    layout.
+                                </p>
+                            </div>
+
+                            <span class="section-index">03 / 04</span>
+                        </div>
+
+                        <div class="concept-grid">
+                            <article class="concept-card">
+                                <div class="concept-number">01</div>
+
+                                <div class="concept-icon coral">
+                                    <i class="fa-solid fa-table-cells"></i>
+                                </div>
+
+                                <h3>display: grid</h3>
+
+                                <p>
+                                    Turns an element into a grid container. Its
+                                    direct children become grid items.
+                                </p>
+
+                                <pre><code>.layout {
+    display: grid;
+}</code></pre>
+                            </article>
+
+                            <article class="concept-card">
+                                <div class="concept-number">02</div>
+
+                                <div class="concept-icon purple">
+                                    <i
+                                        class="fa-solid fa-arrows-left-right"
+                                    ></i>
+                                </div>
+
+                                <h3>grid-template-columns</h3>
+
+                                <p>
+                                    Defines the width of your main content and
+                                    sidebar columns.
+                                </p>
+
+                                <pre><code>.layout {
+    grid-template-columns:
+        1fr 280px;
+}</code></pre>
+                            </article>
+
+                            <article class="concept-card">
+                                <div class="concept-number">03</div>
+
+                                <div class="concept-icon blue">
+                                    <i
+                                        class="fa-solid fa-up-down-left-right"
+                                    ></i>
+                                </div>
+
+                                <h3>gap</h3>
+
+                                <p>
+                                    Controls the space between the main content
+                                    and sidebar.
+                                </p>
+
+                                <pre><code>.layout {
+    gap: 24px;
+}</code></pre>
+                            </article>
+
+                            <article class="concept-card">
+                                <div class="concept-number">04</div>
+
+                                <div class="concept-icon yellow">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                </div>
+
+                                <h3>Media Queries</h3>
+
+                                <p>
+                                    Change the layout when the available screen
+                                    width becomes smaller.
+                                </p>
+
+                                <pre><code>@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- =================================
+                        PRACTICAL EXAMPLES
+                    ================================== -->
+
+                    <section class="examples-section" id="examples">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">
+                                    SEE IT IN ACTION
+                                </span>
+
+                                <h2>REAL-WORLD LAYOUTS.</h2>
+
+                                <p>
+                                    Two-column layouts are everywhere. Here are
+                                    some familiar examples.
+                                </p>
+                            </div>
+
+                            <span class="section-index">04 / 04</span>
+                        </div>
+
+                        <div class="examples-grid">
+                            <article class="example-card">
+                                <div class="example-visual blog-visual">
+                                    <div class="example-main-block">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+
+                                        <div></div>
+                                    </div>
+
+                                    <div class="example-side-block">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+
+                                <div class="example-info">
+                                    <span>01 / EDITORIAL</span>
+
+                                    <h3>Blog Layout</h3>
+
+                                    <p>
+                                        Article content with a sidebar
+                                        containing popular posts, categories and
+                                        tags.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="example-card">
+                                <div class="example-visual dashboard-visual">
+                                    <div class="example-main-block">
+                                        <span></span>
+                                        <div></div>
+                                    </div>
+
+                                    <div class="example-side-block">
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+
+                                <div class="example-info">
+                                    <span>02 / PRODUCTIVITY</span>
+
+                                    <h3>Dashboard</h3>
+
+                                    <p>
+                                        Main analytics and statistics alongside
+                                        a navigation or information sidebar.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="example-card">
+                                <div class="example-visual shop-visual">
+                                    <div class="example-main-block">
+                                        <div></div>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="example-side-block">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+
+                                <div class="example-info">
+                                    <span>03 / E-COMMERCE</span>
+
+                                    <h3>Online Store</h3>
+
+                                    <p>
+                                        Product listings with a sidebar
+                                        containing filters, categories and price
+                                        ranges.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- =================================
+                        COMPLETION
+                    ================================== -->
+
+                    <section class="completion-section">
+                        <div class="completion-decoration">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <div class="completion-content">
+                            <span>YOU'RE MAKING PROGRESS!</span>
+
+                            <h2>TWO COLUMNS. ONE STEP CLOSER.</h2>
+
+                            <p>
+                                You now understand the foundation of flexible
+                                two-column layouts. Keep experimenting and
+                                building!
+                            </p>
+                        </div>
+
+                        <a href="#overview" class="back-to-top">
+                            BACK TO TOP
+
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </a>
+                    </section>
+
+                    <!-- FOOTER -->
+
+                    <footer class="page-footer">
+                        <div class="footer-brand">
+                            <span>ELASTIC.</span>
+                            <small>CREATIVE LEARNING SERIES</small>
+                        </div>
+
+                        <span>LESSON 029 / TWO-COLUMN LAYOUT</span>
+
+                        <span>BUILT WITH CURIOSITY ♥</span>
+                    </footer>
+                </div>
+            </main>
+        </div>
+
+        <!-- JAVASCRIPT -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/Draggable.min.js"></script>
+
+        <script src="./assets/js/main.js"></script>
+    </body>
 </html>
